@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Объявляет формат XML и кодировку UTF-8. -->
+<!--
+  Манифест — сведения для Android при установке и запуске приложения. Например, система получает из него имя
+  пакета и номер версии.
+-->
+<!--
+  Описывает пакет приложения и связывает префикс android с пространством имён Android. versionCode — числовая
+  версия для системы, versionName — видимая версия.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.telegramlogviewer.simple"
+          android:versionCode="1" android:versionName="1.0">
+  <!--
+    Задаёт название приложения. allowBackup=false отключает стандартное резервное копирование данных
+    приложения.
+  -->
+  <application android:label="Просмотрщик логов Telegram" android:allowBackup="false" />
+<!-- Закрывает манифест. -->
+</manifest>

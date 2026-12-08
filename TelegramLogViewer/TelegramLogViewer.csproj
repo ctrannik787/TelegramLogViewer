@@ -1,0 +1,54 @@
+<!--
+  Здесь выбираются варианты сборки приложения. Для Windows подключаются окна WinForms, для Android — настройки
+  APK. В обоих вариантах приложение ссылается на один проект библиотеки.
+-->
+
+<!-- Указывает SDK, который собирает проект. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Начало группы общих свойств. -->
+  <PropertyGroup>
+    <!-- Базовая цель сборки — .NET 10 для Android. -->
+    <TargetFrameworks>net10.0-android</TargetFrameworks>
+    <!-- При работе MSBuild на Windows объявляет две цели — Windows и Android. -->
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">net10.0-windows;net10.0-android</TargetFrameworks>
+    <!-- Если задано свойство ViewerTarget, переопределяет цели его значением. -->
+    <TargetFrameworks Condition="'$(ViewerTarget)' != ''">$(ViewerTarget)</TargetFrameworks>
+    <!-- Проект создаёт запускаемое приложение. -->
+    <OutputType>Exe</OutputType>
+    <!-- SDK автоматически подключает распространённые пространства имён, включая System и System.IO. -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!--
+      Просит компилятор предупреждать в редакторе и при сборке, если код может попытаться работать с
+      отсутствующим значением null.
+    -->
+    <Nullable>enable</Nullable>
+  <!-- Конец общих свойств. -->
+  </PropertyGroup>
+  <!-- Эти параметры действуют только для цели Windows. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
+    <!-- WinExe запускает графическое окно без консоли. -->
+    <OutputType>WinExe</OutputType>
+    <!-- Подключает штатный WinForms для этого проекта. -->
+    <UseWindowsForms>true</UseWindowsForms>
+  <!-- Конец настроек Windows. -->
+  </PropertyGroup>
+  <!-- Эти параметры действуют только для цели Android. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-android'">
+    <!-- Указывает минимальный уровень Android API 24. -->
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <!-- Подключает манифест проекта. -->
+    <AndroidManifest>AndroidManifest.xml</AndroidManifest>
+    <!-- Указывает APK как формат пакета. -->
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <!-- Задаёт архитектуры ARM64 и x64. -->
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+  <!-- Конец настроек Android. -->
+  </PropertyGroup>
+  <!-- Начало группы ссылок проекта. -->
+  <ItemGroup>
+    <!-- Ссылается на собственную библиотеку классов. Обе платформенные сборки получают её типы. -->
+    <ProjectReference Include="../TelegramLogViewer.Core/TelegramLogViewer.Core.csproj" />
+  <!-- Конец группы ссылок. -->
+  </ItemGroup>
+<!-- Конец проекта. -->
+</Project>
