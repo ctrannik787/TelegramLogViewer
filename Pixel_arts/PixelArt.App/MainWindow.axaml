@@ -1,0 +1,122 @@
+<Window
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="using:PixelArt.App"
+  x:Class="PixelArt.App.MainWindow"
+  Title="Pixel Studio"
+  Width="1100"
+  Height="760"
+  MinWidth="850"
+  MinHeight="600"
+  Background="#101318"
+>
+  <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="220,*">
+    <Border Grid.Row="0" Grid.ColumnSpan="2" Background="#191D24" Padding="14">
+      <DockPanel>
+        <TextBlock
+          Text="PIXEL STUDIO"
+          FontSize="18"
+          FontWeight="Bold"
+          Foreground="#E8EDF2"
+          VerticalAlignment="Center"
+        /><StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+          <Button Content="Новый" Click="New_Click" /><Button
+            Content="Открыть"
+            Click="Open_Click"
+          /><Button Content="Импорт PNG" Click="ImportPng_Click" /><Button
+            Content="Сохранить"
+            Click="Save_Click"
+          /><Button Content="Сохранить как" Click="SaveAs_Click" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Border Grid.Row="1" Grid.Column="0" Background="#191D24" Margin="0,1,1,0" Padding="10">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="10">
+          <TextBlock
+            Text="ИНСТРУМЕНТЫ"
+            Foreground="#7E8794"
+            FontSize="11"
+          /><UniformGrid Columns="2">
+            <Button Content="✎ Карандаш" Click="Pencil_Click" /><Button
+              Content="■ Фон"
+              Click="Erase_Click"
+            /><Button Content="▧ Заливка" Click="Fill_Click" /><Button
+              Content="▱ Прямоуг."
+              Click="Rect_Click"
+            /><Button Content="○ Окружн." Click="Ellipse_Click" /><Button
+              Content="╱ Линия"
+              Click="Line_Click"
+            />
+          </UniformGrid><Separator /><TextBlock
+            Text="ЦВЕТОВ В ПАЛИТРЕ"
+            Foreground="#7E8794"
+            FontSize="11"
+          /><ComboBox x:Name="PaletteSize" SelectedIndex="2">
+            <ComboBoxItem Content="2 цвета" /><ComboBoxItem Content="4 цвета" /><ComboBoxItem Content="16 цветов" /><ComboBoxItem Content="256 цветов" />
+          </ComboBox><TextBlock
+            Text="ПАЛИТРА"
+            Foreground="#7E8794"
+            FontSize="11"
+          /><WrapPanel x:Name="PalettePanel" /><WrapPanel>
+            <Button Content="＋ Свой цвет" Click="Color_Click" /><Button
+              Content="Сетка"
+              Click="Grid_Click"
+            />
+          </WrapPanel><TextBlock Text="НАВИГАЦИЯ" Foreground="#7E8794" FontSize="11" /><WrapPanel>
+            <Button Content="−" Click="ZoomOut_Click" /><TextBlock
+              x:Name="ZoomText"
+              Text="16×"
+              VerticalAlignment="Center"
+              Foreground="White"
+              Margin="6,0"
+            /><Button Content="＋" Click="ZoomIn_Click" />
+          </WrapPanel><WrapPanel>
+            <Button Content="↶ Undo" Click="Undo_Click" /><Button
+              Content="↷ Redo"
+              Click="Redo_Click"
+            />
+          </WrapPanel><WrapPanel>
+            <Button Content="↺ −90°" Click="RotateLeft_Click" /><Button
+              Content="↻ +90°"
+              Click="RotateRight_Click"
+            />
+          </WrapPanel><WrapPanel>
+            <Button Content="←" Click="MoveLeft_Click" /><Button
+              Content="→"
+              Click="MoveRight_Click"
+            /><Button Content="↑" Click="MoveUp_Click" /><Button
+              Content="↓"
+              Click="MoveDown_Click"
+            />
+          </WrapPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+    <Border Grid.Row="1" Grid.Column="1" Background="#252A33" Padding="28">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Border HorizontalAlignment="Center" VerticalAlignment="Center" Background="#fff">
+          <local:PixelCanvasView
+            x:Name="PixelCanvas"
+            PointerPressed="Canvas_PointerPressed"
+            PointerMoved="Canvas_PointerMoved"
+            PointerReleased="Canvas_PointerReleased"
+          />
+        </Border>
+      </ScrollViewer>
+    </Border>
+    <Border Grid.Row="2" Grid.ColumnSpan="2" Background="#191D24" Padding="10">
+      <DockPanel>
+        <TextBlock
+          x:Name="StatusText"
+          Text="32 × 32 px  •  Готово"
+          Foreground="#AAB3BF"
+        /><TextBlock
+          Text="F1 — помощь   Ctrl+Z — отмена   Ctrl+Y — повтор   Колесо — масштаб"
+          Foreground="#707987"
+          HorizontalAlignment="Right"
+        />
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

@@ -1,0 +1,9 @@
+C:\code\Mobile_Apps\Pixel_arts\PixelArt.Core\bin\Release\net10.0\PixelArt.Core.deps.json
+C:\code\Mobile_Apps\Pixel_arts\PixelArt.Core\bin\Release\net10.0\PixelArt.Core.dll
+C:\code\Mobile_Apps\Pixel_arts\PixelArt.Core\obj\Release\net10.0\PixelArt.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\code\Mobile_Apps\Pixel_arts\PixelArt.Core\obj\Release\net10.0\PixelArt.Core.AssemblyInfoInputs.cache
+C:\code\Mobile_Apps\Pixel_arts\PixelArt.Core\obj\Release\net10.0\PixelArt.Core.AssemblyInfo.cs
+C:\code\Mobile_Apps\Pixel_arts\PixelArt.Core\obj\Release\net10.0\PixelArt.Core.csproj.CoreCompileInputs.cache
+C:\code\Mobile_Apps\Pixel_arts\PixelArt.Core\obj\Release\net10.0\PixelArt.Core.dll
+C:\code\Mobile_Apps\Pixel_arts\PixelArt.Core\obj\Release\net10.0\refint\PixelArt.Core.dll
+C:\code\Mobile_Apps\Pixel_arts\PixelArt.Core\obj\Release\net10.0\ref\PixelArt.Core.dll

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PixelArt.App/PixelArt.App.csproj" />
+  <Project Path="PixelArt.Cli/PixelArt.Cli.csproj" />
+  <Project Path="PixelArt.Core/PixelArt.Core.csproj" />
+</Solution>
