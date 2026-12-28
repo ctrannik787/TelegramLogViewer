@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="mauiPasswordCreator.MainPage"
+             Title="Генератор паролей">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12" MaximumWidthRequest="650">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="5">
+                <Label Text="Длина" />
+                <Label Grid.Column="1" Text="Количество" />
+                <Entry Grid.Row="1" x:Name="LengthInput" Text="16" Keyboard="Numeric" SemanticProperties.Description="Длина" />
+                <Entry Grid.Row="1" Grid.Column="1" x:Name="CountInput" Text="5" Keyboard="Numeric"
+                       SemanticProperties.Description="Количество" />
+            </Grid>
+            <FlexLayout Wrap="Wrap" AlignItems="Center">
+                <HorizontalStackLayout Margin="0,0,12,0">
+                    <CheckBox x:Name="Lowercase" IsChecked="True" SemanticProperties.Description="Строчные" />
+                    <Label Text="Строчные" VerticalTextAlignment="Center" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Margin="0,0,12,0">
+                    <CheckBox x:Name="Uppercase" IsChecked="True" SemanticProperties.Description="Прописные" />
+                    <Label Text="Прописные" VerticalTextAlignment="Center" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Margin="0,0,12,0">
+                    <CheckBox x:Name="Digits" IsChecked="True" SemanticProperties.Description="Цифры" />
+                    <Label Text="Цифры" VerticalTextAlignment="Center" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout>
+                    <CheckBox x:Name="Symbols" IsChecked="True" SemanticProperties.Description="Спецсимволы" />
+                    <Label Text="Спецсимволы" VerticalTextAlignment="Center" />
+                </HorizontalStackLayout>
+            </FlexLayout>
+            <Grid ColumnDefinitions="Auto,*">
+                <CheckBox x:Name="Exclude" IsChecked="True" SemanticProperties.Description="Исключить похожие символы" />
+                <Label Grid.Column="1" Text="Исключить похожие символы (0, O, 1, I, l)" VerticalTextAlignment="Center" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Text="Сгенерировать" Clicked="Generate" />
+                <Button Grid.Column="1" x:Name="CopyButton" Text="Копировать все" Clicked="Copy" IsEnabled="False" />
+            </Grid>
+            <Editor x:Name="Result" IsReadOnly="True" HeightRequest="220" SemanticProperties.Description="Список паролей" />
+            <Label x:Name="Status" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
